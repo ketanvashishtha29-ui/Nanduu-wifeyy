@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forgive Me My Love 💖</title>
+
+ 
+
+<style>
+
+body {
+
+    margin:0;
+
+    padding:0;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    font-family:'Segoe UI', cursive;
+
+    background:linear-gradient(135deg,#ffd6ec,#e6ccff);
+
+    overflow:hidden;
+
+    color:#7a0066;
+
+}
+
+ 
+
+.container {
+
+    z-index:2;
+
+    padding:20px;
+
+}
+
+ 
+
+h1 { font-size:26px; }
+
+p { font-size:18px; }
+
+ 
+
+button {
+
+    background:#ff66b2;
+
+    border:none;
+
+    padding:12px 20px;
+
+    margin:8px;
+
+    border-radius:25px;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+    transition:0.3s;
+
+    position:relative;
+
+}
+
+ 
+
+button:hover {
+
+    background:#ff3385;
+
+    transform:scale(1.05);
+
+}
+
+ 
+
+.heart {
+
+    position:absolute;
+
+    color:#ff4da6;
+
+    animation:float 6s linear infinite;
+
+}
+
+ 
+
+@keyframes float {
+
+    0% { transform:translateY(100vh); opacity:1; }
+
+    100% { transform:translateY(-10vh); opacity:0; }
+
+}
+
+ 
+
+.overlay {
+
+    position:fixed;
+
+    top:0; left:0;
+
+    width:100%; height:100%;
+
+    background:linear-gradient(135deg,#ffccf2,#e0bbff);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:999;
+
+    cursor:pointer;
+
+}
+
+ 
+
+#forgiveBox {
+
+    margin-top:20px;
+
+}
+
+ 
+
+#yesMessage {
+
+    display:none;
+
+    font-size:22px;
+
+    margin-top:20px;
+
+    color:#b30059;
+
+}
+
+</style>
+
+</head>
+
+ 
+
+<body>
+
+ 
+
+<div class="overlay" id="startOverlay" onclick="startExperience()">
+
+    <h2>💖 Tap Anywhere My Love 💖</h2>
+
+    <p>Special surprise waiting...</p>
+
+</div>
+
+ 
+
+<div class="container">
+
+    <h1>I love you too much nanduuu darling 💖🧿🤭</h1>
+
+    <p>I am sorry wifey aaj ke liye.</p>
+
+ 
+
+    <button onclick="confettiEffect()">💞 Surprise</button>
+
+ 
+
+    <div id="forgiveBox">
+
+        <h2>Will you forgive me? 🥺💍</h2>
+
+        <button onclick="forgiveYes()">YES 💖</button>
+
+        <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+
+    </div>
+
+ 
+
+    <div id="yesMessage">
+
+        Yaaayyy!!! 🥰💖  
+
+        You are my forever and always ❤️✨  
+
+    </div>
+
+</div>
+
+ 
+
+<audio id="romanticSong" loop>
+
+    <source src="song.mp3" type="audio/mpeg">
+
+</audio>
+
+ 
+
+<script>
+
+const song = document.getElementById("romanticSong");
+
+ 
+
+function startExperience() {
+
+    song.play();
+
+    document.getElementById("startOverlay").style.display="none";
+
+}
+
+ 
+
+window.onload = function() {
+
+    song.play().catch(()=>{});
+
+};
+
+ 
+
+// Floating hearts
+
+function createHeart() {
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,500);
+
+ 
+
+// Surprise effect
+
+function confettiEffect() {
+
+    for(let i=0;i<40;i++){
+
+        const conf=document.createElement("div");
+
+        conf.classList.add("heart");
+
+        conf.innerHTML="💞";
+
+        conf.style.left=Math.random()*100+"vw";
+
+        conf.style.fontSize=(Math.random()*25+15)+"px";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>conf.remove(),4000);
+
+    }
+
+}
+
+ 
+
+// YES clicked
+
+function forgiveYes() {
+
+    document.getElementById("yesMessage").style.display="block";
+
+    confettiEffect();
+
+}
+
+ 
+
+// NO runs away
+
+function moveNo() {
+
+    const noBtn=document.getElementById("noBtn");
+
+    noBtn.style.position="absolute";
+
+    noBtn.style.left=Math.random()*80+"%";
+
+    noBtn.style.top=Math.random()*80+"%";
+
+}
+
+</script>
+
+ 
+
+</body>
+
+</html>
+
